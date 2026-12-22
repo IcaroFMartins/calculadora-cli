@@ -1,5 +1,7 @@
 """Interface de linha de comando da calculadora."""
 
+import sys
+
 from calculator import calcular
 
 
@@ -49,7 +51,11 @@ def ler_numero(mensagem):
 
 
 def main():
-    colorido = getattr(__import__("sys").stdout, "isatty", lambda: False)()
+    colorido = sys.stdout.isatty()
+    if not colorido:
+        for atributo in ("RESET", "NEGRITO", "AZUL", "VERDE", "AMARELO", "VERMELHO", "CINZA"):
+            setattr(Estilo, atributo, "")
+
     imprimir_cabecalho(colorido)
 
     while True:
